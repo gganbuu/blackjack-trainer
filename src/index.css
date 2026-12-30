@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — the single source of every color in the app.
+ * Values are defined in context/ui-context.md. Components must use the
+ * Tailwind names mapped in @theme below, never raw hex or palette classes.
+ */
+:root {
+  --bg-page: #0b0f0d;
+  --bg-panel: rgba(17, 20, 19, 0.92);
+  --bg-elevated: #1b201e;
+
+  --felt: #0f5132;
+  --felt-light: #167045;
+  --felt-line: rgba(255, 255, 255, 0.35);
+  --felt-print: #ffffff;
+  --rail: #3b2416;
+
+  --border-default: #2b322f;
+
+  --text-primary: #f2f4f3;
+  --text-secondary: #b8c2bd;
+  --text-muted: #7d8a84;
+
+  --accent-primary: #d4a843;
+  --accent-dim: rgba(212, 168, 67, 0.15);
+
+  --card-face: #fbfaf7;
+  --card-back: #7a1f2b;
+  --card-red: #c62828;
+  --card-black: #1a1a1a;
+
+  --state-win: #34d399;
+  --state-push: #fbbf24;
+  --state-lose: #f87171;
+
+  --count-positive: #34d399;
+  --count-negative: #f87171;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-panel: var(--bg-panel);
+  --color-elevated: var(--bg-elevated);
+
+  --color-felt: var(--felt);
+  --color-felt-light: var(--felt-light);
+  --color-felt-line: var(--felt-line);
+  --color-felt-print: var(--felt-print);
+  --color-rail: var(--rail);
+
+  --color-border-default: var(--border-default);
+
+  --color-copy-primary: var(--text-primary);
+  --color-copy-secondary: var(--text-secondary);
+  --color-copy-muted: var(--text-muted);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-dim: var(--accent-dim);
+  --color-on-accent: var(--bg-page);
+
+  --color-card-face: var(--card-face);
+  --color-card-back: var(--card-back);
+  --color-card-red: var(--card-red);
+  --color-card-black: var(--card-black);
+
+  --color-win: var(--state-win);
+  --color-push: var(--state-push);
+  --color-lose: var(--state-lose);
+
+  --color-count-pos: var(--count-positive);
+  --color-count-neg: var(--count-negative);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-page text-copy-primary font-sans antialiased;
+  }
+
+  /* Range input styling for the Slider primitive. */
+  input[type="range"].slider {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-elevated;
+    accent-color: var(--accent-primary);
+  }
+  input[type="range"].slider::-webkit-slider-thumb {
+    @apply size-4 appearance-none rounded-full bg-accent;
+  }
+  input[type="range"].slider::-moz-range-thumb {
+    @apply size-4 rounded-full border-0 bg-accent;
+  }
+}

@@ -10,12 +10,13 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 
 | Role                  | CSS Variable          | Value                      |
 | --------------------- | --------------------- | -------------------------- |
-| Page background       | `--bg-base`           | `#0b0f0d`                  |
+| Page background       | `--bg-page`           | `#0b0f0d`                  |
 | Panel surface         | `--bg-panel`          | `rgba(17, 20, 19, 0.92)`   |
 | Elevated panel        | `--bg-elevated`       | `#1b201e`                  |
 | Felt                  | `--felt`              | `#0f5132`                  |
 | Felt highlight        | `--felt-light`        | `#167045`                  |
-| Felt line / print     | `--felt-line`         | `rgba(255, 255, 255, 0.35)`|
+| Felt line             | `--felt-line`         | `rgba(255, 255, 255, 0.35)`|
+| Felt print (text)     | `--felt-print`        | `#ffffff`                  |
 | Table rail            | `--rail`              | `#3b2416`                  |
 | Default border        | `--border-default`    | `#2b322f`                  |
 | Primary text          | `--text-primary`      | `#f2f4f3`                  |
@@ -23,6 +24,7 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Muted text            | `--text-muted`        | `#7d8a84`                  |
 | Accent (gold)         | `--accent-primary`    | `#d4a843`                  |
 | Accent dim            | `--accent-dim`        | `rgba(212, 168, 67, 0.15)` |
+| Text on accent        | `--color-on-accent`   | `var(--bg-page)`           |
 | Card face             | `--card-face`         | `#fbfaf7`                  |
 | Card back             | `--card-back`         | `#7a1f2b`                  |
 | Card suit red         | `--card-red`          | `#c62828`                  |
@@ -32,6 +34,8 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Lose / negative EV    | `--state-lose`        | `#f87171`                  |
 | Positive count        | `--count-positive`    | `#34d399`                  |
 | Negative count        | `--count-negative`    | `#f87171`                  |
+
+Tailwind names (defined in `@theme inline` in `src/index.css`): `page`, `panel`, `elevated`, `felt`, `felt-light`, `felt-line`, `felt-print`, `rail`, `border-default`, `copy-primary`, `copy-secondary`, `copy-muted`, `accent`, `accent-dim`, `on-accent`, `card-face`, `card-back`, `card-red`, `card-black`, `win`, `push`, `lose`, `count-pos`, `count-neg`. Never name a color token after an existing Tailwind utility value (e.g. `base`, `sm`, `lg`), because classes like `text-base` then become ambiguous.
 
 The best-EV action in the odds panel is highlighted with `--accent-primary` on `--accent-dim`.
 
@@ -52,11 +56,14 @@ Counts, percentages, EVs and chip amounts always use the mono font with tabular 
 | Panels, cards in panels  | `rounded-xl`   |
 | Modals                   | `rounded-2xl`  |
 | Playing cards            | `rounded-md`   |
-| Table felt               | `rounded-b-[50%]` (half-oval table shape) |
+| Table rail (outer)       | `rounded-t-[2rem] rounded-b-[50%]` (half-oval, rounded top corners) |
+| Table felt (inner)       | `rounded-t-[1rem] rounded-b-[50%]` (outer radius minus the 1rem rail) |
 
 ## Component Library
 
-None. Tailwind only, with hand-built components in `src/components/`. Shared primitives (Button, Toggle, Panel, Modal, Slider) live in `src/components/ui/` and are reused instead of re-implemented per feature.
+None. Tailwind only, with hand-built components in `src/components/`. Shared primitives (Button, Toggle, Panel, Modal, Slider, Select, and the `cx` class helper) live in `src/components/ui/` and are imported from `src/components/ui/index.ts`. Reuse them instead of re-implementing per feature.
+
+The design-system dev page at `/#dev` (`src/components/dev/DevPage.tsx`) shows every token and primitive. Add any new token or primitive to it.
 
 ## Playing Cards
 
@@ -69,7 +76,7 @@ None. Tailwind only, with hand-built components in `src/components/`. Shared pri
 ## Layout Patterns
 
 - Full-viewport layout. A top toolbar holds the app title, overlay toggles (Running Count, True Count, Odds, Bet hint) and a Settings button.
-- The table fills the center: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
+- The table sits near the top of the page (`pt-6` below the navbar) and is 60% of the viewport height, keeping its 2:1 aspect (it shrinks only when the window is too narrow for a 2:1 table that tall) and centered. The printed arc line and the curved table text ("Blackjack pays 3 to 2 · Insurance pays 2 to 1", solid `felt-print` white) are one SVG inside `TableFelt`. Inside the table: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
 - Count overlays sit as small badges on the table near the shoe.
 - The action bar (Hit, Stand, Double, Split, Surrender, Insurance) sits below the user's seat; illegal actions are hidden or disabled. "Basic Strategy" and "Deviation" lookup buttons sit beside it and open small popovers above it.
 - The Odds panel is a collapsible right-side panel with a table of actions × (Neutral | Exact) columns.

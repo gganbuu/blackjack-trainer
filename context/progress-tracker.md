@@ -4,24 +4,25 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Planning complete. Phase 1: Foundation (not started).
+- Phase 1: Foundation (in progress).
 
 ## Current Goal
 
-- Review the build plan, then write the spec for Unit 01.
+- Unit 02: cards, shoe and hand evaluation.
 
 ## Completed
 
 - Context files written from the planning session (2026-12-29).
 - Build plan drafted: `context/specs/00-build-plan.md` (20 units, 7 phases), then revised to 21 units: settlement split out, debug-readout/odds-panel split clarified, bot styles defined.
+- Unit 01: project scaffold and design system (2026-12-30). Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Tailwind 4 with tokens in `src/index.css` via `@theme inline`, Inter + JetBrains Mono via @fontsource, Vitest 5 (`cx` smoke test). Primitives in `src/components/ui/`: Button, Toggle, Panel, Modal, Slider, Select, `cx`. `TableFelt` in `src/components/table/`. Folder skeleton for every boundary. `/` shows a placeholder felt table; `/#dev` shows the design-system page. Branch `feat/01-scaffold-design-system`.
 
 ## In Progress
 
-- None yet.
+- None.
 
 ## Next Up
 
-- Unit 01: project scaffold and design system (`context/specs/01-scaffold-design-system.md`).
+- Unit 02: cards, shoe and hand evaluation (spec to be written: `context/specs/02-cards-shoe-hand-evaluation.md`).
 
 ## Open Questions
 
@@ -46,8 +47,12 @@ Update this file after every meaningful implementation change.
 - **localStorage for settings + bankroll only**: the shoe resets on reload; there is no session history.
 - **Per-seat bot play styles (basic strategy, random mistakes at a fixed 20%, never bust, copy the dealer, random style re-rolled each shoe), all flat-betting**: realistic and varied card consumption, the user controls the table make-up, and betting stays simple.
 - **Settlement split from player actions (units 04 and 05)**: payout logic has many edge cases (3:2, split hands, surrender, insurance, even money) and is verified on its own.
+- **Hash-based dev page (`/#dev`), no router**: the app has one real screen, so a router dependency isn't justified.
+- **Fonts self-hosted via @fontsource**: works offline, no requests to Google.
+- **Page background token named `page`, not `base`**: `base` collided with Tailwind's `text-base` font-size class and made text invisible.
+- **Local git, one branch per unit, no remote yet**: matches the methodology's per-unit branches; a remote can be added later.
 - **Odds worker verified with a temporary debug readout (unit 18) before the Odds panel (unit 19)**: separates worker and math bugs from UI bugs; the readout is removed in unit 19.
 
 ## Session Notes
 
-- The planning session decisions are captured across the six context files. The build plan (21 units) is written. Next session: write the spec for unit 01. Units 01–10 are unblocked. Units 11–15 wait on the strategy-source questions (13–15 depend on the unit 11 charts), and 16–19 wait on the EV validation figures.
+- Unit 01 is complete on branch `feat/01-scaffold-design-system`, awaiting review/merge into `main`. Final checks (2026-12-30): `npm test` 3/3, `npm run build` clean, no hardcoded colors, and a scripted headless-Chrome pass of 24 UI checks (navigation, toggles incl. keyboard, slider, select, modal open/close/focus, table at 60% height with 2:1 shape and 32px top corners, no console errors). Later polish on the branch: table 60% of viewport height placed below the navbar, rounded top corners, curved white felt text. Next: write the Unit 02 spec. Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.

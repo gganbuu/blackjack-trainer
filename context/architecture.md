@@ -23,6 +23,9 @@ There is no backend, no authentication and no database.
 - `src/bots/` — Bot decision policies, one per play style: basic strategy (uses `src/strategy/`), random mistakes (20% non-optimal legal action), never bust, copy the dealer, and random style. Random style is resolved to a gambler style at each shuffle using the injected RNG. No React, no DOM.
 - `src/state/` — App state store, the bridge between the pure modules and the UI, the odds-worker client, and localStorage persistence of settings and bankroll.
 - `src/components/` — React UI only: table, seats, cards, chips, toggle bar, odds panel, strategy lookups, settings modal. No game rules or math.
+  - `src/components/ui/` — shared primitives.
+  - `src/components/table/` — table surfaces (`TableFelt`, later seats and cards).
+  - `src/components/dev/` — the design-system dev page, served at `/#dev` (hash-based view switch in `App.tsx`; no router).
 - `src/types/` — Shared types: cards, ranks, rules, actions, round phases, odds results, worker messages.
 
 ## Storage Model
