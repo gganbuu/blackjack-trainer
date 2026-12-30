@@ -8,7 +8,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Unit 04: player actions and dealer play.
+- Unit 05: settlement and payouts.
 
 ## Completed
 
@@ -17,7 +17,8 @@ Update this file after every meaningful implementation change.
 - Unit 01: project scaffold and design system (2026-12-30). Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Tailwind 4 with tokens in `src/index.css` via `@theme inline`, Inter + JetBrains Mono via @fontsource, Vitest 5 (`cx` smoke test). Primitives in `src/components/ui/`: Button, Toggle, Panel, Modal, Slider, Select, `cx`. `TableFelt` in `src/components/table/`. Folder skeleton for every boundary. `/` shows a placeholder felt table; `/#dev` shows the design-system page. Merged via PR #1.
 
 - Unit 02: cards, shoe and hand evaluation (2026-12-30). Types in `src/types/` (`Card`, `Rank`, `Suit`, `CardValue`, `TableRules`, `DEFAULT_RULES`). Engine in `src/engine/`: `cards.ts` (`cardValue`, `createDeck`), `rng.ts` (seeded mulberry32, `defaultRng`), `shoe.ts` (Fisher–Yates `shuffle`, `createShoe` with cut card and validation, `drawCard`, `isCutCardReached`, `cardsRemaining`), `hand.ts` (`handTotal`, `isBlackjack`, `isBust`, `isPair`, `evaluateHand`). 55 new tests (58 total). Merged via PR #2.
-- Unit 03: table layout with static hands (2026-12-30). `PlayingCard` with classic (default) and minimal faces, SVG suits, traditional pip layouts, framed J/Q/K, diamond-lattice back. `TableFelt` now gives children a 2:1 container box matching the felt SVG (positions in %, sizes in `cqw`). Table pieces in `src/components/table/`: `BlackjackTable`, `DealerArea` (hole card face down), `Shoe` (right), `DiscardTray` (left, height-only stack), `Seat` ×7 on an ellipse (user in seat 4, split hands, betting circle + chip, tilt toward dealer), `Hand` (overlap + total badge), `TableControls` (bankroll/bet + disabled actions). `TableView` view model in `src/types/display.ts`; `handLabel` and `mockTable` in `src/state/`. `#dev` shows both card styles. 69 tests. Branch `feat/03-table-layout`.
+- Unit 03: table layout with static hands (2026-12-30). `PlayingCard` with classic (default) and minimal faces, SVG suits, traditional pip layouts, framed J/Q/K, diamond-lattice back. `TableFelt` now gives children a 2:1 container box matching the felt SVG (positions in %, sizes in `cqw`). Table pieces in `src/components/table/`: `BlackjackTable`, `DealerArea` (hole card face down), `Shoe` (right), `DiscardTray` (left, height-only stack), `Seat` ×7 on an ellipse (user in seat 4, split hands, betting circle + chip, tilt toward dealer), `Hand` (overlap + total badge), `TableControls` (bankroll/bet + disabled actions). `TableView` view model in `src/types/display.ts`; `handLabel` and `mockTable` in `src/state/`. `#dev` shows both card styles. 69 tests. Merged via PR #3. The three-row betting controls (actions / bankroll + bet / chips 25–1000 + Clear) followed in PR #4.
+- Unit 04: player actions and dealer play (2026-12-30). `src/types/game.ts` (`PlayerAction`, `HandStatus`, `PlayerHand`, `MAX_HANDS_PER_SEAT`). `src/engine/actions.ts` (`legalActions`, `isActionLegal`, `isHandFinished`): hit/stand under 21, double on any two cards (split hands only with DAS), split same-value pairs to 4 hands, split aces one card each, late surrender on the original two cards only. `src/engine/dealer.ts` (`dealerPeeks`, `insuranceOffered`, `evenMoneyOffered`, `dealerShouldHit`, `playDealerHand`). 39 new tests. Branch `feat/04-player-actions-dealer-play`.
 
 ## In Progress
 
@@ -25,7 +26,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- Unit 04: player actions and dealer play (spec to be written: `context/specs/04-player-actions-dealer-play.md`).
+- Unit 05: settlement and payouts (spec to be written: `context/specs/05-settlement-payouts.md`).
 
 ## Open Questions
 
@@ -58,6 +59,8 @@ Update this file after every meaningful implementation change.
 - **User sits in seat 4 (center); shoe on the right, discard tray on the left**: standard casino layout from the player's view.
 - **Discard tray shows stack height only, no number**: practices deck estimation the way a real counter does it.
 - **Table renders a `TableView` view model**: components stay presentational; the store (Unit 07) will build the same shape from engine state.
+- **A hand at 21 is finished automatically (no hitting 21)**: standard play, and keeps `legalActions` simple.
+- **Affordability (enough bankroll to double/split) is checked in the round logic (Unit 06), not in `legalActions`**: legality is a table-rule question; money is round state.
 - **Hash-based dev page (`/#dev`), no router**: the app has one real screen, so a router dependency isn't justified.
 - **Fonts self-hosted via @fontsource**: works offline, no requests to Google.
 - **Page background token named `page`, not `base`**: `base` collided with Tailwind's `text-base` font-size class and made text invisible.
@@ -66,4 +69,4 @@ Update this file after every meaningful implementation change.
 
 ## Session Notes
 
-- Unit 03 is complete on branch `feat/03-table-layout`, awaiting PR review. Next: write the Unit 04 spec (player actions and dealer play). Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.
+- Unit 04 is complete on branch `feat/04-player-actions-dealer-play`, awaiting PR review (PR #4, betting controls, is also open). Next: write the Unit 05 spec (settlement and payouts). Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.
