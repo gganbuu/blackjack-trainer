@@ -8,13 +8,15 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Unit 02: cards, shoe and hand evaluation.
+- Unit 03: table layout with static hands.
 
 ## Completed
 
 - Context files written from the planning session (2026-12-29).
 - Build plan drafted: `context/specs/00-build-plan.md` (20 units, 7 phases), then revised to 21 units: settlement split out, debug-readout/odds-panel split clarified, bot styles defined.
-- Unit 01: project scaffold and design system (2026-12-30). Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Tailwind 4 with tokens in `src/index.css` via `@theme inline`, Inter + JetBrains Mono via @fontsource, Vitest 5 (`cx` smoke test). Primitives in `src/components/ui/`: Button, Toggle, Panel, Modal, Slider, Select, `cx`. `TableFelt` in `src/components/table/`. Folder skeleton for every boundary. `/` shows a placeholder felt table; `/#dev` shows the design-system page. Branch `feat/01-scaffold-design-system`.
+- Unit 01: project scaffold and design system (2026-12-30). Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Tailwind 4 with tokens in `src/index.css` via `@theme inline`, Inter + JetBrains Mono via @fontsource, Vitest 5 (`cx` smoke test). Primitives in `src/components/ui/`: Button, Toggle, Panel, Modal, Slider, Select, `cx`. `TableFelt` in `src/components/table/`. Folder skeleton for every boundary. `/` shows a placeholder felt table; `/#dev` shows the design-system page. Merged via PR #1.
+
+- Unit 02: cards, shoe and hand evaluation (2026-12-30). Types in `src/types/` (`Card`, `Rank`, `Suit`, `CardValue`, `TableRules`, `DEFAULT_RULES`). Engine in `src/engine/`: `cards.ts` (`cardValue`, `createDeck`), `rng.ts` (seeded mulberry32, `defaultRng`), `shoe.ts` (Fisher–Yates `shuffle`, `createShoe` with cut card and validation, `drawCard`, `isCutCardReached`, `cardsRemaining`), `hand.ts` (`handTotal`, `isBlackjack`, `isBust`, `isPair`, `evaluateHand`). 55 new tests (58 total). Branch `feat/02-cards-shoe-hand-evaluation`.
 
 ## In Progress
 
@@ -22,7 +24,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- Unit 02: cards, shoe and hand evaluation (spec to be written: `context/specs/02-cards-shoe-hand-evaluation.md`).
+- Unit 03: table layout with static hands (spec to be written: `context/specs/03-table-layout.md`).
 
 ## Open Questions
 
@@ -47,6 +49,10 @@ Update this file after every meaningful implementation change.
 - **localStorage for settings + bankroll only**: the shoe resets on reload; there is no session history.
 - **Per-seat bot play styles (basic strategy, random mistakes at a fixed 20%, never bust, copy the dealer, random style re-rolled each shoe), all flat-betting**: realistic and varied card consumption, the user controls the table make-up, and betting stays simple.
 - **Settlement split from player actions (units 04 and 05)**: payout logic has many edge cases (3:2, split hands, surrender, insurance, even money) and is verified on its own.
+- **Cards keep a display `Rank` plus a canonical `CardValue` (A = 1, ten-value = 10)**: the UI needs J/Q/K faces; counting, strategy and odds only need values.
+- **Any two ten-value cards (e.g. K + Q) form a splittable pair**: standard multi-deck rule and matches the strategy charts' 10,10 row.
+- **Shoe is immutable with a `position` index; dealing past the cut card is allowed**: pure, cheap draws; the reshuffle happens between rounds (Unit 06).
+- **Penetration limited to 0.5–0.9**: keeps the shoe realistic; enforced by `createShoe`.
 - **Hash-based dev page (`/#dev`), no router**: the app has one real screen, so a router dependency isn't justified.
 - **Fonts self-hosted via @fontsource**: works offline, no requests to Google.
 - **Page background token named `page`, not `base`**: `base` collided with Tailwind's `text-base` font-size class and made text invisible.
@@ -55,4 +61,4 @@ Update this file after every meaningful implementation change.
 
 ## Session Notes
 
-- Unit 01 is complete on branch `feat/01-scaffold-design-system`, awaiting review/merge into `main`. Final checks (2026-12-30): `npm test` 3/3, `npm run build` clean, no hardcoded colors, and a scripted headless-Chrome pass of 24 UI checks (navigation, toggles incl. keyboard, slider, select, modal open/close/focus, table at 60% height with 2:1 shape and 32px top corners, no console errors). Later polish on the branch: table 60% of viewport height placed below the navbar, rounded top corners, curved white felt text. Next: write the Unit 02 spec. Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.
+- Unit 02 is complete on branch `feat/02-cards-shoe-hand-evaluation`, awaiting PR review. Next: write the Unit 03 spec (table layout with static hands). Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.
