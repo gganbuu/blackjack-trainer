@@ -55,7 +55,7 @@ These rules cover `src/engine/`, `src/counting/`, `src/strategy/`, `src/odds/` a
 - Counting: Hi-Lo tags, running count across a seeded shoe, true count and floor behavior, bet ramp output.
 - Strategy: every chart cell matches its cited source; every I18/Fab4 entry triggers exactly at its index.
 - Odds: probabilities per action sum to 1; neutral-deck EVs match published figures within tolerance; known count-dependent cases flip as expected.
-- Tests live next to the code as `*.test.ts`. Use `createSeededRng(seed)` from `src/engine/rng.ts` for any randomness, and the `hand(...ranks)` / `card(rank, suit)` helpers in `src/engine/testCards.ts` to build hands.
+- Tests live next to the code as `*.test.ts`. Use `createSeededRng(seed)` from `src/engine/rng.ts` for any randomness, and the `hand(...ranks)` / `card(rank, suit)` / `playerHand(ranks, overrides)` / `stackedShoe(...ranks)` helpers in `src/engine/testCards.ts` to build hands and shoes with a known card order.
 
 ## Scripts
 
