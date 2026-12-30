@@ -10,7 +10,7 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 
 | Role                  | CSS Variable          | Value                      |
 | --------------------- | --------------------- | -------------------------- |
-| Page background       | `--bg-base`           | `#0b0f0d`                  |
+| Page background       | `--bg-page`           | `#0b0f0d`                  |
 | Panel surface         | `--bg-panel`          | `rgba(17, 20, 19, 0.92)`   |
 | Elevated panel        | `--bg-elevated`       | `#1b201e`                  |
 | Felt                  | `--felt`              | `#0f5132`                  |
@@ -23,6 +23,7 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Muted text            | `--text-muted`        | `#7d8a84`                  |
 | Accent (gold)         | `--accent-primary`    | `#d4a843`                  |
 | Accent dim            | `--accent-dim`        | `rgba(212, 168, 67, 0.15)` |
+| Text on accent        | `--color-on-accent`   | `var(--bg-page)`           |
 | Card face             | `--card-face`         | `#fbfaf7`                  |
 | Card back             | `--card-back`         | `#7a1f2b`                  |
 | Card suit red         | `--card-red`          | `#c62828`                  |
@@ -32,6 +33,8 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Lose / negative EV    | `--state-lose`        | `#f87171`                  |
 | Positive count        | `--count-positive`    | `#34d399`                  |
 | Negative count        | `--count-negative`    | `#f87171`                  |
+
+Tailwind names (defined in `@theme inline` in `src/index.css`): `page`, `panel`, `elevated`, `felt`, `felt-light`, `felt-line`, `rail`, `border-default`, `copy-primary`, `copy-secondary`, `copy-muted`, `accent`, `accent-dim`, `on-accent`, `card-face`, `card-back`, `card-red`, `card-black`, `win`, `push`, `lose`, `count-pos`, `count-neg`. Never name a color token after an existing Tailwind utility value (e.g. `base`, `sm`, `lg`), because classes like `text-base` then become ambiguous.
 
 The best-EV action in the odds panel is highlighted with `--accent-primary` on `--accent-dim`.
 
@@ -56,7 +59,9 @@ Counts, percentages, EVs and chip amounts always use the mono font with tabular 
 
 ## Component Library
 
-None. Tailwind only, with hand-built components in `src/components/`. Shared primitives (Button, Toggle, Panel, Modal, Slider) live in `src/components/ui/` and are reused instead of re-implemented per feature.
+None. Tailwind only, with hand-built components in `src/components/`. Shared primitives (Button, Toggle, Panel, Modal, Slider, Select, and the `cx` class helper) live in `src/components/ui/` and are imported from `src/components/ui/index.ts`. Reuse them instead of re-implementing per feature.
+
+The design-system dev page at `/#dev` (`src/components/dev/DevPage.tsx`) shows every token and primitive. Add any new token or primitive to it.
 
 ## Playing Cards
 

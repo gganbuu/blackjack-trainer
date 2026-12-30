@@ -33,7 +33,7 @@ These rules cover `src/engine/`, `src/counting/`, `src/strategy/`, `src/odds/` a
 
 ## Styling
 
-- Use the CSS custom property tokens from `ui-context.md` through Tailwind theme names. No hardcoded hex values or raw palette classes.
+- Use the CSS custom property tokens from `ui-context.md` through Tailwind theme names. No hardcoded hex values or raw palette classes. Hex values live only in `src/index.css`.
 - Follow the border radius scale in `ui-context.md`.
 - Numbers (counts, percentages, EV, chips) use `font-mono tabular-nums`.
 
@@ -57,6 +57,16 @@ These rules cover `src/engine/`, `src/counting/`, `src/strategy/`, `src/odds/` a
 - Odds: probabilities per action sum to 1; neutral-deck EVs match published figures within tolerance; known count-dependent cases flip as expected.
 - Tests live next to the code as `*.test.ts`.
 
+## Scripts
+
+- `npm run dev` — Vite dev server (`/` = table, `/#dev` = design system).
+- `npm test` — Vitest, run once. `npm run test:watch` — watch mode.
+- `npm run build` — type-check (`tsc -b`) and production build.
+
+## Git
+
+- `main` holds verified work. Each unit is built on a local branch `feat/NN-unit-name` and committed when its spec checklist passes.
+
 ## File Organization
 
 - `src/engine/` — game logic.
@@ -65,5 +75,5 @@ These rules cover `src/engine/`, `src/counting/`, `src/strategy/`, `src/odds/` a
 - `src/odds/` — EV engine and `odds.worker.ts`.
 - `src/bots/` — bot policies.
 - `src/state/` — store, persistence, worker client.
-- `src/components/` — feature UI; `src/components/ui/` — shared primitives.
+- `src/components/` — feature UI; `src/components/ui/` — shared primitives; `src/components/table/` — table surfaces; `src/components/dev/` — design-system dev page (`/#dev`).
 - `src/types/` — shared types and the worker contract.
