@@ -2,6 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, Play, Settings, Trash2 } from 'lucide-react'
 import { Button, Modal, Panel, Select, Slider, Toggle, cx } from '../ui/index.ts'
 import { TableFelt } from '../table/TableFelt.tsx'
+import { PlayingCard } from '../cards/PlayingCard.tsx'
+import { RANKS } from '../../engine/cards.ts'
+import type { Card, Suit } from '../../types/cards.ts'
+import type { CardStyle } from '../../types/display.ts'
 
 /**
  * Design-system reference page, served at /#dev. Shows every token and every
@@ -53,6 +57,7 @@ const TOKEN_GROUPS: ReadonlyArray<TokenGroup> = [
     tokens: [
       { variable: '--card-face', utility: 'card-face' },
       { variable: '--card-back', utility: 'card-back' },
+      { variable: '--card-back-line', utility: 'card-back-line' },
       { variable: '--card-red', utility: 'card-red' },
       { variable: '--card-black', utility: 'card-black' },
     ],
@@ -75,6 +80,13 @@ const RADII = [
   { label: 'Modals', className: 'rounded-2xl' },
   { label: 'Playing cards', className: 'rounded-md' },
 ] as const
+
+const CARD_STYLE_OPTIONS = [
+  { value: 'classic', label: 'Classic casino' },
+  { value: 'minimal', label: 'Modern minimal' },
+] as const
+
+const suitCards = (suit: Suit): Card[] => RANKS.map((rank) => ({ id: `dev-${rank}-${suit}`, rank, suit }))
 
 const DECK_OPTIONS = [
   { value: 4, label: '4 decks' },
@@ -110,6 +122,7 @@ export function DevPage() {
   const [speed, setSpeed] = useState(3)
   const [decks, setDecks] = useState<4 | 6 | 8>(6)
   const [modalOpen, setModalOpen] = useState(false)
+  const [cardStyle, setCardStyle] = useState<CardStyle>('classic')
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-10">
@@ -133,6 +146,46 @@ export function DevPage() {
             felt · felt-light · felt-line · felt-print · rail
           </div>
         </TableFelt>
+      </Section>
+
+      <Section title="Playing cards">
+        <Panel
+          actions={
+            <Select
+              label="Card style"
+              value={cardStyle}
+              options={CARD_STYLE_OPTIONS}
+              onChange={setCardStyle}
+              className="w-48"
+            />
+          }
+          title="Faces and back"
+        >
+          <div className="flex flex-col gap-4">
+            {(['spades', 'hearts'] as const).map((suit) => (
+              <div key={suit} className="flex flex-wrap gap-2">
+                {suitCards(suit).map((card) => (
+                  <PlayingCard key={card.id} card={card} cardStyle={cardStyle} className="w-16" />
+                ))}
+              </div>
+            ))}
+            <div className="flex items-end gap-6">
+              <div className="flex flex-col items-center gap-2">
+                <PlayingCard faceDown className="w-28" />
+                <span className="font-mono text-xs text-copy-muted">back</span>
+              </div>
+              {(['classic', 'minimal'] as const).map((style) => (
+                <div key={style} className="flex flex-col items-center gap-2">
+                  <div className="flex gap-2">
+                    <PlayingCard card={{ id: `big-7-${style}`, rank: '7', suit: 'diamonds' }} cardStyle={style} className="w-28" />
+                    <PlayingCard card={{ id: `big-Q-${style}`, rank: 'Q', suit: 'clubs' }} cardStyle={style} className="w-28" />
+                  </div>
+                  <span className="font-mono text-xs text-copy-muted">{style}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Panel>
       </Section>
 
       <Section title="Color tokens">

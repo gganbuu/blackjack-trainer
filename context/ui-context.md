@@ -29,13 +29,14 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Card back             | `--card-back`         | `#7a1f2b`                  |
 | Card suit red         | `--card-red`          | `#c62828`                  |
 | Card suit black       | `--card-black`        | `#1a1a1a`                  |
+| Card back lattice     | `--card-back-line`    | `rgba(255, 255, 255, 0.22)`|
 | Win / positive EV     | `--state-win`         | `#34d399`                  |
 | Push / neutral        | `--state-push`        | `#fbbf24`                  |
 | Lose / negative EV    | `--state-lose`        | `#f87171`                  |
 | Positive count        | `--count-positive`    | `#34d399`                  |
 | Negative count        | `--count-negative`    | `#f87171`                  |
 
-Tailwind names (defined in `@theme inline` in `src/index.css`): `page`, `panel`, `elevated`, `felt`, `felt-light`, `felt-line`, `felt-print`, `rail`, `border-default`, `copy-primary`, `copy-secondary`, `copy-muted`, `accent`, `accent-dim`, `on-accent`, `card-face`, `card-back`, `card-red`, `card-black`, `win`, `push`, `lose`, `count-pos`, `count-neg`. Never name a color token after an existing Tailwind utility value (e.g. `base`, `sm`, `lg`), because classes like `text-base` then become ambiguous.
+Tailwind names (defined in `@theme inline` in `src/index.css`): `page`, `panel`, `elevated`, `felt`, `felt-light`, `felt-line`, `felt-print`, `rail`, `border-default`, `copy-primary`, `copy-secondary`, `copy-muted`, `accent`, `accent-dim`, `on-accent`, `card-face`, `card-back`, `card-back-line`, `card-red`, `card-black`, `win`, `push`, `lose`, `count-pos`, `count-neg`. Never name a color token after an existing Tailwind utility value (e.g. `base`, `sm`, `lg`), because classes like `text-base` then become ambiguous.
 
 The best-EV action in the odds panel is highlighted with `--accent-primary` on `--accent-dim`.
 
@@ -68,15 +69,18 @@ The design-system dev page at `/#dev` (`src/components/dev/DevPage.tsx`) shows e
 ## Playing Cards
 
 - Rendered with CSS/SVG only: no image assets.
-- Face: rank in the corners, suit symbol in the center, red for hearts/diamonds and black for clubs/spades.
-- Back: `--card-back` with a simple repeating pattern; used for the dealer hole card until reveal.
-- Fixed aspect ratio of 5:7. Cards in a hand overlap horizontally.
+- Two face styles, chosen in settings (`CardStyle`):
+  - **Classic casino (default):** rank + suit in the top-left and bottom-right corners; traditional pip layouts for A–10 (lower-half pips inverted); J/Q/K as a framed panel with a large letter and suit (no court art).
+  - **Modern minimal:** rank + suit in two corners plus a large rank and suit in the center.
+- Red (`card-red`) for hearts/diamonds, black (`card-black`) for clubs/spades. Suits are SVG paths, not font glyphs.
+- Back: `card-back` maroon with a diamond lattice of `--card-back-line` lines inside a `card-face` border (`.card-back-lattice`). Used for the dealer hole card until reveal.
+- Fixed aspect ratio of 5:7, `rounded-md`, 5cqw wide on the table (sized from the table container so they scale with it). Cards in a hand overlap horizontally (45% card-width offset) and step up slightly.
 - The deal animation slides a card from the shoe position to its seat. Duration comes from the deal speed slider; "instant" skips the animation.
 
 ## Layout Patterns
 
 - Full-viewport layout. A top toolbar holds the app title, overlay toggles (Running Count, True Count, Odds, Bet hint) and a Settings button.
-- The table sits near the top of the page (`pt-6` below the navbar) and is 60% of the viewport height, keeping its 2:1 aspect (it shrinks only when the window is too narrow for a 2:1 table that tall) and centered. The printed arc line and the curved table text ("Blackjack pays 3 to 2 · Insurance pays 2 to 1", solid `felt-print` white) are one SVG inside `TableFelt`. Inside the table: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
+- The table sits near the top of the page (`pt-6` below the navbar) and is 60% of the viewport height, keeping its 2:1 aspect (it shrinks only when the window is too narrow for a 2:1 table that tall) and centered. The printed arc line and the curved table text ("Blackjack pays 3 to 2 · Insurance pays 2 to 1", solid `felt-print` white) are one SVG inside `TableFelt`. Inside the table: the dealer's hand at the top center, the shoe top right and the discard tray top left (its stack height shows cards played, with no number, for deck-estimation practice), and 7 seats along the bottom arc numbered 1 (first base, far right) to 7 (third base, far left). The user sits in seat 4 (center), labelled "You" in accent; the active hand gets an accent outline.
 - Count overlays sit as small badges on the table near the shoe.
 - The action bar (Hit, Stand, Double, Split, Surrender, Insurance) sits below the user's seat; illegal actions are hidden or disabled. "Basic Strategy" and "Deviation" lookup buttons sit beside it and open small popovers above it.
 - The Odds panel is a collapsible right-side panel with a table of actions × (Neutral | Exact) columns.

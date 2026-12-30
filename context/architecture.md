@@ -24,9 +24,10 @@ There is no backend, no authentication and no database.
 - `src/state/` — App state store, the bridge between the pure modules and the UI, the odds-worker client, and localStorage persistence of settings and bankroll.
 - `src/components/` — React UI only: table, seats, cards, chips, toggle bar, odds panel, strategy lookups, settings modal. No game rules or math.
   - `src/components/ui/` — shared primitives.
-  - `src/components/table/` — table surfaces (`TableFelt`, later seats and cards).
+  - `src/components/table/` — the table: `TableFelt` (felt, rail, printed arc; children get a 2:1 container box matching the felt SVG), `BlackjackTable`, `DealerArea`, `Shoe`, `DiscardTray`, `Seat`, `Hand`, `TableControls`, and `seatLayout.ts`.
+  - `src/components/cards/` — `PlayingCard` (classic/minimal faces, back), `SuitIcon`, `pipLayouts.ts`.
   - `src/components/dev/` — the design-system dev page, served at `/#dev` (hash-based view switch in `App.tsx`; no router).
-- `src/types/` — Shared types: cards, ranks, rules, actions, round phases, odds results, worker messages.
+- `src/types/` — Shared types: cards, ranks, rules, actions, round phases, odds results, worker messages, and the `TableView` display view model (`display.ts`) that the table renders.
 
 ## Storage Model
 

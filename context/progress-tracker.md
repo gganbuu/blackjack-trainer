@@ -8,7 +8,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Unit 03: table layout with static hands.
+- Unit 04: player actions and dealer play.
 
 ## Completed
 
@@ -16,7 +16,8 @@ Update this file after every meaningful implementation change.
 - Build plan drafted: `context/specs/00-build-plan.md` (20 units, 7 phases), then revised to 21 units: settlement split out, debug-readout/odds-panel split clarified, bot styles defined.
 - Unit 01: project scaffold and design system (2026-12-30). Vite 8 + React 19 + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Tailwind 4 with tokens in `src/index.css` via `@theme inline`, Inter + JetBrains Mono via @fontsource, Vitest 5 (`cx` smoke test). Primitives in `src/components/ui/`: Button, Toggle, Panel, Modal, Slider, Select, `cx`. `TableFelt` in `src/components/table/`. Folder skeleton for every boundary. `/` shows a placeholder felt table; `/#dev` shows the design-system page. Merged via PR #1.
 
-- Unit 02: cards, shoe and hand evaluation (2026-12-30). Types in `src/types/` (`Card`, `Rank`, `Suit`, `CardValue`, `TableRules`, `DEFAULT_RULES`). Engine in `src/engine/`: `cards.ts` (`cardValue`, `createDeck`), `rng.ts` (seeded mulberry32, `defaultRng`), `shoe.ts` (Fisher–Yates `shuffle`, `createShoe` with cut card and validation, `drawCard`, `isCutCardReached`, `cardsRemaining`), `hand.ts` (`handTotal`, `isBlackjack`, `isBust`, `isPair`, `evaluateHand`). 55 new tests (58 total). Branch `feat/02-cards-shoe-hand-evaluation`.
+- Unit 02: cards, shoe and hand evaluation (2026-12-30). Types in `src/types/` (`Card`, `Rank`, `Suit`, `CardValue`, `TableRules`, `DEFAULT_RULES`). Engine in `src/engine/`: `cards.ts` (`cardValue`, `createDeck`), `rng.ts` (seeded mulberry32, `defaultRng`), `shoe.ts` (Fisher–Yates `shuffle`, `createShoe` with cut card and validation, `drawCard`, `isCutCardReached`, `cardsRemaining`), `hand.ts` (`handTotal`, `isBlackjack`, `isBust`, `isPair`, `evaluateHand`). 55 new tests (58 total). Merged via PR #2.
+- Unit 03: table layout with static hands (2026-12-30). `PlayingCard` with classic (default) and minimal faces, SVG suits, traditional pip layouts, framed J/Q/K, diamond-lattice back. `TableFelt` now gives children a 2:1 container box matching the felt SVG (positions in %, sizes in `cqw`). Table pieces in `src/components/table/`: `BlackjackTable`, `DealerArea` (hole card face down), `Shoe` (right), `DiscardTray` (left, height-only stack), `Seat` ×7 on an ellipse (user in seat 4, split hands, betting circle + chip, tilt toward dealer), `Hand` (overlap + total badge), `TableControls` (bankroll/bet + disabled actions). `TableView` view model in `src/types/display.ts`; `handLabel` and `mockTable` in `src/state/`. `#dev` shows both card styles. 69 tests. Branch `feat/03-table-layout`.
 
 ## In Progress
 
@@ -24,7 +25,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- Unit 03: table layout with static hands (spec to be written: `context/specs/03-table-layout.md`).
+- Unit 04: player actions and dealer play (spec to be written: `context/specs/04-player-actions-dealer-play.md`).
 
 ## Open Questions
 
@@ -53,6 +54,10 @@ Update this file after every meaningful implementation change.
 - **Any two ten-value cards (e.g. K + Q) form a splittable pair**: standard multi-deck rule and matches the strategy charts' 10,10 row.
 - **Shoe is immutable with a `position` index; dealing past the cut card is allowed**: pure, cheap draws; the reshuffle happens between rounds (Unit 06).
 - **Penetration limited to 0.5–0.9**: keeps the shoe realistic; enforced by `createShoe`.
+- **Two card face styles, classic casino by default, minimal as an option**: user preference; the player-facing setting arrives with the settings modal (Unit 08).
+- **User sits in seat 4 (center); shoe on the right, discard tray on the left**: standard casino layout from the player's view.
+- **Discard tray shows stack height only, no number**: practices deck estimation the way a real counter does it.
+- **Table renders a `TableView` view model**: components stay presentational; the store (Unit 07) will build the same shape from engine state.
 - **Hash-based dev page (`/#dev`), no router**: the app has one real screen, so a router dependency isn't justified.
 - **Fonts self-hosted via @fontsource**: works offline, no requests to Google.
 - **Page background token named `page`, not `base`**: `base` collided with Tailwind's `text-base` font-size class and made text invisible.
@@ -61,4 +66,4 @@ Update this file after every meaningful implementation change.
 
 ## Session Notes
 
-- Unit 02 is complete on branch `feat/02-cards-shoe-hand-evaluation`, awaiting PR review. Next: write the Unit 03 spec (table layout with static hands). Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.
+- Unit 03 is complete on branch `feat/03-table-layout`, awaiting PR review. Next: write the Unit 04 spec (player actions and dealer play). Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.

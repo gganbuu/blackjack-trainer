@@ -78,7 +78,7 @@ Blackjack Trainer is a browser-based blackjack table simulator that teaches Hi-L
 
 ### Settings and Persistence
 
-- Settings modal for rules, bot seats and their styles, bet ramp and deal speed.
+- Settings modal for rules, bot seats and their styles, bet ramp, deal speed and card face style (classic casino by default, or modern minimal).
 - Settings, toggle states, bet ramp and bankroll persist in localStorage. The shoe does not persist; a reload starts a fresh shoe.
 
 ## Scope

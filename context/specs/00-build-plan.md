@@ -29,7 +29,7 @@ Each unit gets its own spec file (`context/specs/NN-unit-name.md`), written righ
 
 ### Unit 03: Table layout with static hands
 
-- **Builds:** `PlayingCard` component (CSS/SVG face and back, 5:7 ratio, overlap); table layout — dealer area, shoe, discard tray, 7 seat positions along the arc, user seat highlight, empty action bar and betting area.
+- **Builds:** `PlayingCard` component (CSS/SVG face in two styles, classic casino (default) and modern minimal, plus a diamond-lattice back; 5:7 ratio, overlap); table layout — dealer area, shoe, discard tray, 7 seat positions along the arc, user seat highlight, empty action bar and betting area.
 - **Visible result:** a full table rendered from hardcoded mock hands, including a face-down hole card.
 - **Depends on:** 01, 02 (types only).
 
@@ -61,7 +61,7 @@ Each unit gets its own spec file (`context/specs/NN-unit-name.md`), written righ
 
 ### Unit 08: Settings modal and persistence
 
-- **Builds:** settings modal (decks, H17/S17, DAS, late surrender, penetration, table min/max, starting bankroll / reset); `src/state/` versioned localStorage persistence with validation and defaults.
+- **Builds:** settings modal (decks, H17/S17, DAS, late surrender, penetration, table min/max, starting bankroll / reset, card face style: classic / minimal); `src/state/` versioned localStorage persistence with validation and defaults.
 - **Visible result:** changing rules changes the game (e.g. S17 dealer stands on soft 17, surrender button appears); settings and bankroll survive a reload; the shoe does not.
 - **Depends on:** 07.
 

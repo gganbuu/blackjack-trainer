@@ -13,6 +13,9 @@ const FELT_PRINT = 'Blackjack pays 3 to 2 · Insurance pays 2 to 1'
  * the printed arc and curved table text. Unit 03 places the dealer, shoe and
  * seats inside it.
  *
+ * Children are laid out in a 2:1 box that matches the SVG, so percentages map to
+ * viewBox units (x% = x / 10, y% = y / 5) and `cqw` is 1% of the table width.
+ *
  * The arc line and the text share one SVG (viewBox 1000 × 500, i.e. the 2:1
  * table shape) so the text always follows the line, at any table size.
  */
@@ -48,7 +51,10 @@ export function TableFelt({ children, className }: TableFeltProps) {
             </textPath>
           </text>
         </svg>
-        <div className="relative h-full w-full">{children}</div>
+        {/* 2:1 box matching the SVG viewBox, so children share its coordinate space; sized in cqw. */}
+        <div className="absolute inset-0 flex justify-center">
+          <div className="relative aspect-[2/1] h-full @container">{children}</div>
+        </div>
       </div>
     </div>
   )
