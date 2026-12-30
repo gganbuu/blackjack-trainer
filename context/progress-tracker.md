@@ -55,4 +55,4 @@ Update this file after every meaningful implementation change.
 
 ## Session Notes
 
-- Unit 01 is complete on branch `feat/01-scaffold-design-system` (not merged into `main`). Next: write the Unit 02 spec. Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.
+- Unit 01 is complete on branch `feat/01-scaffold-design-system`, awaiting review/merge into `main`. Final checks (2026-12-30): `npm test` 3/3, `npm run build` clean, no hardcoded colors, and a scripted headless-Chrome pass of 24 UI checks (navigation, toggles incl. keyboard, slider, select, modal open/close/focus, table at 60% height with 2:1 shape and 32px top corners, no console errors). Later polish on the branch: table 60% of viewport height placed below the navbar, rounded top corners, curved white felt text. Next: write the Unit 02 spec. Units 01–10 are unblocked; 11–15 wait on the strategy-source questions and 16–19 on the EV validation figures.

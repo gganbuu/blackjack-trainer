@@ -61,6 +61,6 @@ Create the Vite + React + TypeScript (strict) project with Tailwind wired to the
 - [x] No hex values or raw palette classes in `src/**/*.tsx`
 - [x] `/` shows the placeholder felt table with a link to `#dev`
 - [x] `/#dev` shows every token and primitive
-- [ ] Toggles, slider, select and modal respond to clicks and keys (manual check)
-- [ ] Modal closes on Esc, backdrop click and the X button (manual check)
+- [x] Toggles, slider, select and modal respond to clicks and keys (scripted Chrome check: click, Space, Enter, disabled state)
+- [x] Modal closes on Esc, backdrop click and the X button; focus moves in on open and returns on close
 - [x] No console errors
