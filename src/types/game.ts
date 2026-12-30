@@ -19,3 +19,11 @@ export interface PlayerHand {
 
 /** Maximum hands one seat can hold through splitting. */
 export const MAX_HANDS_PER_SEAT = 4
+
+export type HandOutcome = 'blackjack' | 'win' | 'push' | 'lose' | 'bust' | 'surrender' | 'even-money'
+
+export interface HandSettlement {
+  outcome: HandOutcome
+  /** Change to the bankroll relative to the amount wagered on the hand. */
+  net: number
+}
