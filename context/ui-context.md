@@ -15,7 +15,8 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Elevated panel        | `--bg-elevated`       | `#1b201e`                  |
 | Felt                  | `--felt`              | `#0f5132`                  |
 | Felt highlight        | `--felt-light`        | `#167045`                  |
-| Felt line / print     | `--felt-line`         | `rgba(255, 255, 255, 0.35)`|
+| Felt line             | `--felt-line`         | `rgba(255, 255, 255, 0.35)`|
+| Felt print (text)     | `--felt-print`        | `#ffffff`                  |
 | Table rail            | `--rail`              | `#3b2416`                  |
 | Default border        | `--border-default`    | `#2b322f`                  |
 | Primary text          | `--text-primary`      | `#f2f4f3`                  |
@@ -34,7 +35,7 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Positive count        | `--count-positive`    | `#34d399`                  |
 | Negative count        | `--count-negative`    | `#f87171`                  |
 
-Tailwind names (defined in `@theme inline` in `src/index.css`): `page`, `panel`, `elevated`, `felt`, `felt-light`, `felt-line`, `rail`, `border-default`, `copy-primary`, `copy-secondary`, `copy-muted`, `accent`, `accent-dim`, `on-accent`, `card-face`, `card-back`, `card-red`, `card-black`, `win`, `push`, `lose`, `count-pos`, `count-neg`. Never name a color token after an existing Tailwind utility value (e.g. `base`, `sm`, `lg`), because classes like `text-base` then become ambiguous.
+Tailwind names (defined in `@theme inline` in `src/index.css`): `page`, `panel`, `elevated`, `felt`, `felt-light`, `felt-line`, `felt-print`, `rail`, `border-default`, `copy-primary`, `copy-secondary`, `copy-muted`, `accent`, `accent-dim`, `on-accent`, `card-face`, `card-back`, `card-red`, `card-black`, `win`, `push`, `lose`, `count-pos`, `count-neg`. Never name a color token after an existing Tailwind utility value (e.g. `base`, `sm`, `lg`), because classes like `text-base` then become ambiguous.
 
 The best-EV action in the odds panel is highlighted with `--accent-primary` on `--accent-dim`.
 
@@ -74,7 +75,7 @@ The design-system dev page at `/#dev` (`src/components/dev/DevPage.tsx`) shows e
 ## Layout Patterns
 
 - Full-viewport layout. A top toolbar holds the app title, overlay toggles (Running Count, True Count, Odds, Bet hint) and a Settings button.
-- The table fills the center: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
+- The table is 75% of the viewport height, keeping its 2:1 aspect (it shrinks only when the window is too narrow for a 2:1 table that tall) and centered. The printed arc line and the curved table text ("Blackjack pays 3 to 2 · Insurance pays 2 to 1", solid `felt-print` white) are one SVG inside `TableFelt`. Inside the table: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
 - Count overlays sit as small badges on the table near the shoe.
 - The action bar (Hit, Stand, Double, Split, Surrender, Insurance) sits below the user's seat; illegal actions are hidden or disabled. "Basic Strategy" and "Deviation" lookup buttons sit beside it and open small popovers above it.
 - The Odds panel is a collapsible right-side panel with a table of actions × (Neutral | Exact) columns.

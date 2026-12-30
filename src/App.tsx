@@ -30,8 +30,9 @@ export default function App() {
           Design system
         </a>
       </header>
-      <div className="flex flex-1 items-start justify-center px-6 pt-10">
-        <TableFelt className="aspect-[2/1] w-full max-w-5xl">
+      <div className="flex flex-1 items-center justify-center px-6 py-4">
+        {/* 3/4 of the viewport height, keeping the 2:1 shape; shrinks only if the window is too narrow for that. */}
+        <TableFelt className="aspect-[2/1] h-[min(75vh,calc((100vw-3rem)/2))]">
           <div className="flex h-full items-center justify-center pb-[18%]">
             <p className="text-copy-secondary">Table arrives in Unit 03</p>
           </div>

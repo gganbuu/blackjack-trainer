@@ -13,6 +13,7 @@
   --felt: #0f5132;
   --felt-light: #167045;
   --felt-line: rgba(255, 255, 255, 0.35);
+  --felt-print: #ffffff;
   --rail: #3b2416;
 
   --border-default: #2b322f;
@@ -48,6 +49,7 @@
   --color-felt: var(--felt);
   --color-felt-light: var(--felt-light);
   --color-felt-line: var(--felt-line);
+  --color-felt-print: var(--felt-print);
   --color-rail: var(--rail);
 
   --color-border-default: var(--border-default);

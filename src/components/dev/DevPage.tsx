@@ -29,6 +29,7 @@ const TOKEN_GROUPS: ReadonlyArray<TokenGroup> = [
       { variable: '--felt', utility: 'felt' },
       { variable: '--felt-light', utility: 'felt-light' },
       { variable: '--felt-line', utility: 'felt-line' },
+      { variable: '--felt-print', utility: 'felt-print' },
       { variable: '--rail', utility: 'rail' },
     ],
   },
@@ -127,9 +128,9 @@ export function DevPage() {
       </header>
 
       <Section title="Felt and rail">
-        <TableFelt className="aspect-[2.4/1] w-full">
+        <TableFelt className="aspect-[2/1] w-full">
           <div className="flex h-full items-center justify-center pb-[18%] font-mono text-sm text-copy-secondary">
-            felt · felt-light · felt-line · rail
+            felt · felt-light · felt-line · felt-print · rail
           </div>
         </TableFelt>
       </Section>
