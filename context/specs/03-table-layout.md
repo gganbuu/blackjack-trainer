@@ -15,7 +15,7 @@ Render the full blackjack table from hardcoded mock data: the dealer's hand with
 - **Dealer:** top center, labelled "Dealer". The badge shows only the up card's value while the hole card is hidden.
 - **Shoe:** top right, with a tilted dark box and a card back peeking out. **Discard tray:** top left, a tray outline whose card stack height is proportional to the cards discarded. There is no number shown, so the user can practice estimating decks.
 - **Seats:** 7 seats on an ellipse outside the printed arc, numbered 1 (first base, player's far right) to 7 (third base, far left). Each seat is rotated slightly toward the dealer and shows its hand(s) above a betting circle (`felt-line` ring) holding the bet in a gold chip, with a label underneath. The user's seat (4, center) is labelled "You" in `accent`, and its active hand gets an `accent` outline. Empty seats show a dashed, empty betting circle. Split hands sit side by side at 80% scale.
-- **Below the table:** a bar with the betting area (bankroll, current bet; mono numbers) on the left and disabled action buttons (Hit, Stand, Double, Split, Surrender) on the right.
+- **Below the table:** a controls panel with three centered rows: disabled action buttons (Hit, Stand, Double, Split, Surrender); Bankroll and Bet in large mono numbers; and chips (25, 50, 100, 200, 500, 1000, casino-colored with dashed edges) plus a Clear button. Chips add to the bet up to the bankroll (`src/state/betting.ts`); Clear resets it to 0. (Added on review.)
 
 ## Implementation
 
