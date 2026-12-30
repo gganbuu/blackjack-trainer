@@ -31,6 +31,14 @@
   --card-red: #c62828;
   --card-black: #1a1a1a;
 
+  --chip-25: #1f8a4c;
+  --chip-50: #2563eb;
+  --chip-100: #1c1c1c;
+  --chip-200: #c62828;
+  --chip-500: #6d28d9;
+  --chip-1000: #e0b232;
+  --chip-edge: #fbfaf7;
+
   --state-win: #34d399;
   --state-push: #fbbf24;
   --state-lose: #f87171;
@@ -68,6 +76,14 @@
   --color-card-back-line: var(--card-back-line);
   --color-card-red: var(--card-red);
   --color-card-black: var(--card-black);
+
+  --color-chip-25: var(--chip-25);
+  --color-chip-50: var(--chip-50);
+  --color-chip-100: var(--chip-100);
+  --color-chip-200: var(--chip-200);
+  --color-chip-500: var(--chip-500);
+  --color-chip-1000: var(--chip-1000);
+  --color-chip-edge: var(--chip-edge);
 
   --color-win: var(--state-win);
   --color-push: var(--state-push);

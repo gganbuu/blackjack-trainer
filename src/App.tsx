@@ -3,8 +3,9 @@ import { Palette } from 'lucide-react'
 import { DevPage } from './components/dev/DevPage.tsx'
 import { BlackjackTable } from './components/table/BlackjackTable.tsx'
 import { TableControls } from './components/table/TableControls.tsx'
+import { addChip } from './state/betting.ts'
 import { mockTable } from './state/mockTable.ts'
-import { DEFAULT_CARD_STYLE, USER_SEAT } from './types/display.ts'
+import { DEFAULT_CARD_STYLE } from './types/display.ts'
 
 function useHash(): string {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -16,11 +17,10 @@ function useHash(): string {
   return hash
 }
 
-const userBet =
-  mockTable.seats.find((s) => s.seatNumber === USER_SEAT)?.hands.reduce((sum, h) => sum + h.bet, 0) ?? 0
-
 export default function App() {
   const hash = useHash()
+  // Bet being built with chips. Moves into the game store in Unit 07.
+  const [bet, setBet] = useState(0)
 
   if (hash === '#dev') return <DevPage />
 
@@ -39,7 +39,12 @@ export default function App() {
       {/* Table: 60% of the viewport height, keeping the 2:1 shape; shrinks only if the window is too narrow. */}
       <div className="mx-auto flex w-[min(120vh,100vw-3rem)] flex-col gap-4 pt-6 pb-4">
         <BlackjackTable view={mockTable} cardStyle={DEFAULT_CARD_STYLE} className="aspect-[2/1] w-full" />
-        <TableControls bankroll={mockTable.bankroll} bet={userBet} />
+        <TableControls
+          bankroll={mockTable.bankroll}
+          bet={bet}
+          onAddChip={(chip) => setBet((current) => addChip(current, chip, mockTable.bankroll))}
+          onClearBet={() => setBet(0)}
+        />
       </div>
     </main>
   )

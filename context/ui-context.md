@@ -30,6 +30,9 @@ All colors are CSS custom properties defined in `src/index.css` and mapped to Ta
 | Card suit red         | `--card-red`          | `#c62828`                  |
 | Card suit black       | `--card-black`        | `#1a1a1a`                  |
 | Card back lattice     | `--card-back-line`    | `rgba(255, 255, 255, 0.22)`|
+| Chip 25 / 50 / 100    | `--chip-25` / `--chip-50` / `--chip-100` | `#1f8a4c` / `#2563eb` / `#1c1c1c` |
+| Chip 200 / 500 / 1000 | `--chip-200` / `--chip-500` / `--chip-1000` | `#c62828` / `#6d28d9` / `#e0b232` |
+| Chip edge / text      | `--chip-edge`         | `#fbfaf7`                  |
 | Win / positive EV     | `--state-win`         | `#34d399`                  |
 | Push / neutral        | `--state-push`        | `#fbbf24`                  |
 | Lose / negative EV    | `--state-lose`        | `#f87171`                  |
@@ -84,7 +87,7 @@ The design-system dev page at `/#dev` (`src/components/dev/DevPage.tsx`) shows e
 - Count overlays sit as small badges on the table near the shoe.
 - The action bar (Hit, Stand, Double, Split, Surrender, Insurance) sits below the user's seat; illegal actions are hidden or disabled. "Basic Strategy" and "Deviation" lookup buttons sit beside it and open small popovers above it.
 - The Odds panel is a collapsible right-side panel with a table of actions × (Neutral | Exact) columns.
-- The betting area shows the chip selector, the current bet, the bankroll and (if on) the recommended bet.
+- Under the table, one controls panel in three centered rows: (1) action buttons (Hit, Stand, Double, Split, Surrender); (2) Bankroll and Bet in large mono numbers (`text-3xl`); (3) chips 25, 50, 100, 200, 500, 1000 plus a Clear button. Clicking a chip adds it to the bet; chips that would push the bet above the bankroll are disabled. The recommended bet (if on) joins row 2 in Unit 10.
 - Settings open in a centered modal with a backdrop blur.
 - Minimum supported viewport width is 1024px for v1.
 
