@@ -12,7 +12,7 @@ export function DiscardTray({ discardCount, totalCards }: DiscardTrayProps) {
 
   return (
     <div className="absolute top-[5%] left-[5%] flex flex-col items-center gap-[0.6cqw]" aria-label="Discard tray">
-      <div className="relative h-[7cqw] w-[5.4cqw] rotate-[8deg] overflow-hidden rounded-md border-[0.2cqw] border-felt-line bg-page/30">
+      <div className="relative h-[7cqw] w-[5.4cqw] overflow-hidden rounded-md border-[0.2cqw] border-felt-line bg-page/30">
         <div
           className="absolute inset-x-[0.4cqw] bottom-[0.4cqw] rounded-sm bg-[repeating-linear-gradient(to_top,var(--card-face)_0_2px,var(--text-muted)_2px_3px)]"
           style={{ height: `calc((100% - 0.8cqw) * ${fill})` }}

@@ -18,7 +18,7 @@ const ACTIONS = ['Hit', 'Stand', 'Double', 'Split', 'Surrender'] as const
  */
 export function TableControls({ bankroll, bet, onAddChip, onClearBet }: TableControlsProps) {
   return (
-    <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-border-default bg-panel px-5 py-4">
+    <div className="flex w-fit flex-col items-center gap-4 self-center rounded-xl border border-border-default bg-panel px-5 py-4">
       <div className="flex gap-2" aria-label="Actions">
         {ACTIONS.map((action) => (
           <Button key={action} variant="secondary" disabled className="min-w-24">
