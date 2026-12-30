@@ -1,15 +1,9 @@
-import type { Card } from '../types/cards.ts'
+import type { Card, Shoe } from '../types/cards.ts'
 import { DECK_COUNTS, MAX_PENETRATION, MIN_PENETRATION, type DeckCount } from '../types/rules.ts'
 import { createDeck } from './cards.ts'
 import type { Rng } from './rng.ts'
 
-/** An immutable shoe. `position` is the index of the next card to deal. */
-export interface Shoe {
-  readonly cards: readonly Card[]
-  readonly position: number
-  /** Index at which the cut card sits; reaching it triggers a reshuffle after the round. */
-  readonly cutCardIndex: number
-}
+export type { Shoe }
 
 /** Fisher–Yates shuffle. Returns a new array; the input is not modified. */
 export function shuffle<T>(items: readonly T[], rng: Rng): T[] {

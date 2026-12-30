@@ -16,7 +16,7 @@ There is no backend, no authentication and no database.
 
 ## System Boundaries
 
-- `src/engine/` — Pure game logic: card and shoe model, shuffling, cut card, hand evaluation (hard/soft totals, blackjack, bust), legal actions, dealer play (H17/S17), round state machine (betting → dealing → insurance/peek → player turns → dealer turn → settlement), settlement and payouts. No React, no DOM.
+- `src/engine/` — Pure game logic: card and shoe model, shuffling, cut card, hand evaluation (hard/soft totals, blackjack, bust), legal actions, dealer play (H17/S17), round state machine (betting → dealing → insurance/peek → player turns → dealer turn → settlement; a pure, seeded reducer `applyAction(state, action)` in `round.ts`), settlement and payouts. No React, no DOM.
 - `src/counting/` — Hi-Lo tag values, running count, true count calculation, bet ramp calculation. No React, no DOM.
 - `src/strategy/` — Hardcoded basic strategy charts (8 variants) and Illustrious 18 + Fab 4 index data per variant, plus lookup functions that return the basic strategy action and the deviation result for a hand, upcard, rule set and true count. No React, no DOM.
 - `src/odds/` — Composition-dependent probability/EV engine (dealer outcome distribution, per-action win/push/lose/EV, approximate split EV, insurance EV) and `odds.worker.ts`, the Web Worker entry point that wraps it. No React, no DOM.

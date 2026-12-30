@@ -15,3 +15,11 @@ export interface Card {
   readonly rank: Rank
   readonly suit: Suit
 }
+
+/** An immutable shoe. `position` is the index of the next card to deal. */
+export interface Shoe {
+  readonly cards: readonly Card[]
+  readonly position: number
+  /** Index at which the cut card sits; reaching it triggers a reshuffle after the round. */
+  readonly cutCardIndex: number
+}
