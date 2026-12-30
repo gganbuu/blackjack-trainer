@@ -27,6 +27,7 @@
 
   --card-face: #fbfaf7;
   --card-back: #7a1f2b;
+  --card-back-line: rgba(255, 255, 255, 0.22);
   --card-red: #c62828;
   --card-black: #1a1a1a;
 
@@ -64,6 +65,7 @@
 
   --color-card-face: var(--card-face);
   --color-card-back: var(--card-back);
+  --color-card-back-line: var(--card-back-line);
   --color-card-red: var(--card-red);
   --color-card-black: var(--card-black);
 
@@ -76,6 +78,16 @@
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+}
+
+@layer components {
+  /* Diamond-lattice card back: two sets of fine diagonal lines over the maroon. */
+  .card-back-lattice {
+    background-color: var(--card-back);
+    background-image:
+      repeating-linear-gradient(45deg, var(--card-back-line) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-45deg, var(--card-back-line) 0 1px, transparent 1px 7px);
+  }
 }
 
 @layer base {
