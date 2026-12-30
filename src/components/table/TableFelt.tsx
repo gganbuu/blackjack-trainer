@@ -20,8 +20,8 @@ export function TableFelt({ children, className }: TableFeltProps) {
   const textPathId = useId()
 
   return (
-    <div className={cx('rounded-b-[50%] bg-rail p-4 shadow-2xl', className)}>
-      <div className="relative h-full w-full overflow-hidden rounded-b-[50%] bg-felt bg-[radial-gradient(ellipse_at_top,var(--felt-light),var(--felt)_70%)]">
+    <div className={cx('rounded-t-[2rem] rounded-b-[50%] bg-rail p-4 shadow-2xl', className)}>
+      <div className="relative h-full w-full overflow-hidden rounded-t-[1rem] rounded-b-[50%] bg-felt bg-[radial-gradient(ellipse_at_top,var(--felt-light),var(--felt)_70%)]">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full select-none"
           viewBox="0 0 1000 500"

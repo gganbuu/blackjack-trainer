@@ -56,7 +56,8 @@ Counts, percentages, EVs and chip amounts always use the mono font with tabular 
 | Panels, cards in panels  | `rounded-xl`   |
 | Modals                   | `rounded-2xl`  |
 | Playing cards            | `rounded-md`   |
-| Table felt               | `rounded-b-[50%]` (half-oval table shape) |
+| Table rail (outer)       | `rounded-t-[2rem] rounded-b-[50%]` (half-oval, rounded top corners) |
+| Table felt (inner)       | `rounded-t-[1rem] rounded-b-[50%]` (outer radius minus the 1rem rail) |
 
 ## Component Library
 
@@ -75,7 +76,7 @@ The design-system dev page at `/#dev` (`src/components/dev/DevPage.tsx`) shows e
 ## Layout Patterns
 
 - Full-viewport layout. A top toolbar holds the app title, overlay toggles (Running Count, True Count, Odds, Bet hint) and a Settings button.
-- The table is 60% of the viewport height, keeping its 2:1 aspect (it shrinks only when the window is too narrow for a 2:1 table that tall) and centered. The printed arc line and the curved table text ("Blackjack pays 3 to 2 · Insurance pays 2 to 1", solid `felt-print` white) are one SVG inside `TableFelt`. Inside the table: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
+- The table sits near the top of the page (`pt-6` below the navbar) and is 60% of the viewport height, keeping its 2:1 aspect (it shrinks only when the window is too narrow for a 2:1 table that tall) and centered. The printed arc line and the curved table text ("Blackjack pays 3 to 2 · Insurance pays 2 to 1", solid `felt-print` white) are one SVG inside `TableFelt`. Inside the table: the dealer's hand and shoe at the top, the discard tray beside the shoe, and up to 7 seats along the bottom arc. The user's seat is visually marked with an accent outline.
 - Count overlays sit as small badges on the table near the shoe.
 - The action bar (Hit, Stand, Double, Split, Surrender, Insurance) sits below the user's seat; illegal actions are hidden or disabled. "Basic Strategy" and "Deviation" lookup buttons sit beside it and open small popovers above it.
 - The Odds panel is a collapsible right-side panel with a table of actions × (Neutral | Exact) columns.
